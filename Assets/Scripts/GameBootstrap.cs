@@ -18,6 +18,7 @@ public class GameBootstrap : MonoBehaviour
         BuildCity();
         BuildPlayer();
         BuildCats();
+        new GameObject("Mobile Controls").AddComponent<MobileControls>();
         new GameObject("Game Session").AddComponent<GameSession>();
     }
 
