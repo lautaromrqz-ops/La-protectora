@@ -15,8 +15,6 @@ public class MobileControls : MonoBehaviour
 
     void Update()
     {
-        InteractPressed = false;
-        FeedPressed = false;
         if (Input.touchCount == 0) { Move = Vector2.zero; joystickFinger = -1; return; }
 
         bool found = false;
@@ -62,8 +60,7 @@ public class MobileControls : MonoBehaviour
         Rect run = new Rect(w - 190 - s, h - 135 - s, s, s);
         if (GUI.Button(interact, "RESCATAR")) InteractPressed = true;
         if (GUI.Button(feed, "COMIDA")) FeedPressed = true;
-        if (GUI.Button(run, "CORRER")) RunHeld = true;
-        else RunHeld = false;
+        RunHeld = GUI.RepeatButton(run, "CORRER");
 
         if (Event.current.type == EventType.Repaint && Input.touchCount == 0)
             RunHeld = false;
