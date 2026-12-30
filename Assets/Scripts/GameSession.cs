@@ -29,8 +29,12 @@ public class GameSession : MonoBehaviour
             float distance = Vector3.Distance(player.transform.position, cat.transform.position);
             if (distance < best && !cat.rescued) { best = distance; nearest = cat; }
         }
-        if (Input.GetKeyDown(KeyCode.E) || MobileControls.InteractPressed) Interact();
-        if ((Input.GetKeyDown(KeyCode.F) || MobileControls.FeedPressed) && nearest)
+        bool interactPressed = MobileControls.InteractPressed;
+        bool feedPressed = MobileControls.FeedPressed;
+        MobileControls.InteractPressed = false;
+        MobileControls.FeedPressed = false;
+        if (Input.GetKeyDown(KeyCode.E) || interactPressed) Interact();
+        if ((Input.GetKeyDown(KeyCode.F) || feedPressed) && nearest)
         {
             nearest.Feed(); status = "Le diste comida a " + nearest.catName + ".";
         }
