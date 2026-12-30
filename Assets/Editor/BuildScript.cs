@@ -1,0 +1,6 @@
+#if UNITY_EDITOR
+using System.IO;using UnityEditor;using UnityEditor.Build.Reporting;using UnityEngine;
+public static class BuildScript{
+ public static void BuildAndroid(){ProtectoraProjectSetup.CreateScene();const string scene="Assets/Scenes/LaProtectora_Prototype.unity";EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android,BuildTarget.Android);PlayerSettings.companyName="La Protectora Studio";PlayerSettings.productName="La Protectora - Una aventura entre bigotes";PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android,"com.laprotectora.aventuraentrebigotes");PlayerSettings.bundleVersion="0.1.0";PlayerSettings.Android.bundleVersionCode=1;Directory.CreateDirectory("build/android");var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{scene},locationPathName="build/android/LaProtectora.apk",target=BuildTarget.Android});if(report.summary.result!=BuildResult.Succeeded)throw new System.Exception("Android build failed: "+report.summary.result);Debug.Log("APK: build/android/LaProtectora.apk");}
+}
+#endif
