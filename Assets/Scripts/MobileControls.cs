@@ -47,7 +47,6 @@ public class MobileControls : MonoBehaviour
 
     void OnGUI()
     {
-        if (Screen.width < 700) return;
         float scale = Mathf.Clamp(Screen.width / 900f, .8f, 1.35f);
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
         float w = Screen.width / scale, h = Screen.height / scale;
