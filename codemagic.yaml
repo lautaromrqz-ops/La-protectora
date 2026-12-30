@@ -1,0 +1,22 @@
+workflows:
+  unity-android-apk:
+    name: La Protectora - Android APK
+    max_build_duration: 120
+    environment:
+      unity: 6000.0.32f1
+      groups:
+        - unity_credentials
+    scripts:
+      - name: Activate Unity license
+        script: |
+          $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -serial "$UNITY_SERIAL" -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD"
+      - name: Build Android APK
+        script: |
+          $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -projectPath . -executeMethod BuildScript.BuildAndroid -buildTarget Android -nographics
+    artifacts:
+      - build/android/*.apk
+    publishing:
+      scripts:
+        - name: Return Unity license
+          script: |
+            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -returnlicense -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD"
